@@ -101,7 +101,7 @@ export default function Home() {
   );
 }
 const s = StyleSheet.create({
-  hero: { backgroundColor: c.bone, borderRadius: 6, overflow: 'hidden' },
+  hero: { backgroundColor: c.mask, borderRadius: 6, overflow: 'hidden' },
   copy: { flex: 1, paddingTop: 56, paddingLeft: 48, paddingBottom: 24, gap: 18, minWidth: 0 },
   portrait: { width: 490, height: 490 },
   foot: { marginTop: -56, backgroundColor: c.mask, paddingHorizontal: 48, paddingTop: 82, paddingBottom: 30, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 20 },
