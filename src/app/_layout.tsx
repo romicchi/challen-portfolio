@@ -3,7 +3,7 @@ import { Slot, usePathname } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { ScrollView, View, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from 'react-native';
 import { Header } from '@/components/header';
-import { Wipe } from '@/components/motion';
+import { data, Wipe } from '@/components/motion';
 import { c, P } from '@/components/ui';
 import { site } from '@/data/site';
 
@@ -27,7 +27,7 @@ export default function Layout() {
         <View role="main" style={{ width: '100%', maxWidth: 1180, marginHorizontal: 'auto', paddingHorizontal: 20, flexGrow: 1 }}>
           <Slot />
         </View>
-        <View role="contentinfo" style={{ width: '100%', maxWidth: 1180, marginHorizontal: 'auto', paddingHorizontal: 20, paddingTop: 64, paddingBottom: 32 }}>
+        <View id="footer" role="contentinfo" {...data({ home: path === '/' ? 'yes' : 'no' })} style={{ width: '100%', maxWidth: 1180, marginHorizontal: 'auto', paddingHorizontal: 20, paddingTop: 64, paddingBottom: 32 }}>
           <P style={{ fontSize: 15 }}>© {new Date().getFullYear()} {site.name}</P>
         </View>
       </ScrollView>

@@ -109,7 +109,7 @@ export function ReportBars({ children }: { children: (minutes: number, again: ()
     return () => { clearTimeout(wait); clearInterval(id); };
   }, [seen, run]);
   return (
-    <View ref={ref as never} style={{ gap: 26 }}>
+    <View id="report" ref={ref as never} style={{ gap: 26 }}>
       {children(left, () => setRun((x) => x + 1))}
       <div className="bars" aria-hidden>{Array.from({ length: 30 }, (_, i) => <i key={i} className={i < left ? '' : 'gone'} />)}</div>
     </View>

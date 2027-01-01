@@ -51,11 +51,14 @@ export function Header() {
   });
   return (
     <View role="banner" style={s.bar}>
-      <View style={s.row}>
-        <Link href="/" style={s.name}>{site.name}</Link>
+      <View id="header-row" style={s.row}>
+        <Link href="/" style={s.name}>
+          <span data-only="wide">{site.name}</span>
+          <span data-only="phone">{site.shortName}</span>
+        </Link>
         <View id="nav-wide" role="navigation" aria-label="Main" style={s.nav}>{items}</View>
         <View style={{ flexDirection: 'row', gap: 6 }}>
-          <Pressable role="button" aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'} onPress={toggle} style={[s.btn, s.iconBtn]}>
+          <Pressable id="theme-button" role="button" aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'} onPress={toggle} style={[s.btn, s.iconBtn]}>
             <ThemeIcon moon={light} />
           </Pressable>
           <Pressable id="nav-button" role="button" aria-expanded={open} onPress={() => setOpen(!open)} style={s.btn}>
