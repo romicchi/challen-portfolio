@@ -1,4 +1,5 @@
 // Everything you are likely to edit lives in this file.
+import type { Color } from '@/components/motion';
 
 export const site = {
   name: 'Challen Jerome Uykieng',
@@ -14,6 +15,8 @@ export const site = {
 export type Shot = { src: string; alt: string; ratio: number; caption?: string };
 export type Project = {
   slug: string;
+  /** lime, coral, violet, sun or sky */
+  color: Color;
   title: string;
   kind: string;
   date: string;
@@ -24,14 +27,14 @@ export type Project = {
   stack: string[];
   status: string;
   link?: { label: string; url: string };
-  cover?: Shot;
-  tile?: string[];
+  cover: Shot;
   shots: Shot[];
 };
 
 export const projects: Project[] = [
   {
     slug: 'wagtail-cottage',
+    color: 'coral',
     title: 'Wagtail Cottage',
     kind: 'Client website',
     date: 'December 2026',
@@ -58,6 +61,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'gener',
+    color: 'violet',
     title: 'GeNER',
     kind: 'Undergraduate thesis',
     date: 'February 2023 to January 2024',
@@ -82,6 +86,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'insider-divers',
+    color: 'sky',
     title: 'Insider Divers',
     kind: 'Internship client project',
     date: 'March to April 2024',
@@ -105,6 +110,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'document-ocr',
+    color: 'lime',
     title: 'Document OCR tool',
     kind: 'Client project',
     date: 'September to October 2024',
@@ -128,6 +134,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'berliner-brotfabrik',
+    color: 'sun',
     title: 'Berliner Brotfabrik',
     kind: 'Internship client website',
     date: 'February to April 2024',
@@ -176,9 +183,9 @@ export const jobs = [
   },
 ];
 
-export const skills = [
-  { name: 'Websites and apps', note: 'What I most want to do next.', items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'Expo', 'React Native Web', 'Tailwind CSS', 'PHP', 'Laravel', 'Livewire', 'Firebase Hosting', 'MySQL', 'Git'] },
-  { name: 'Data and reporting', note: 'What I do every working day.', items: ['Microsoft Excel', 'Data cleaning', 'Recurring reports', 'Month-end reports', 'SFTP and FTP files'] },
-  { name: 'Python and machine learning', note: 'From my thesis and client work.', items: ['Python', 'Flask', 'scikit-learn', 'Text classification', 'OpenCV', 'Tesseract OCR'] },
-  { name: 'IT support', note: 'For about 90 people in two countries.', items: ['Hardware and software', 'AnyDesk', 'CRM systems', 'Dialers', 'Billing tools', 'Outage coordination'] },
+export const skills: { name: string; color: Color; note: string; items: string[] }[] = [
+  { name: 'Websites and apps', color: 'coral', note: 'What I most want to do next.', items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'Expo', 'React Native Web', 'Tailwind CSS', 'PHP', 'Laravel', 'Livewire', 'Firebase Hosting', 'MySQL', 'Git'] },
+  { name: 'Data and reporting', color: 'lime', note: 'What I do every working day.', items: ['Microsoft Excel', 'Data cleaning', 'Recurring reports', 'Month-end reports', 'SFTP and FTP files'] },
+  { name: 'Python and machine learning', color: 'violet', note: 'From my thesis and client work.', items: ['Python', 'Flask', 'scikit-learn', 'Text classification', 'OpenCV', 'Tesseract OCR'] },
+  { name: 'IT support', color: 'sky', note: 'For about 90 people in two countries.', items: ['Hardware and software', 'AnyDesk', 'CRM systems', 'Dialers', 'Billing tools', 'Outage coordination'] },
 ];

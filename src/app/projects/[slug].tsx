@@ -1,6 +1,7 @@
 import { Redirect, useLocalSearchParams } from 'expo-router';
 import { View } from 'react-native';
 import { Button, c, H, P, PageTitle, Picture, Points, Tags, TextLink } from '@/components/ui';
+import { Seen } from '@/components/motion';
 import { projects } from '@/data/site';
 
 export const generateStaticParams = () => projects.map((p) => ({ slug: p.slug }));
@@ -21,19 +22,19 @@ export default function ProjectPage() {
   const tall = p.shots.some((x) => x.ratio < 1);
   return (
     <View>
-      <PageTitle title={p.title}>{p.summary}</PageTitle>
+      <PageTitle title={p.title} color={p.color}>{p.summary}</PageTitle>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 64, rowGap: 36 }}>
         <View style={{ flexGrow: 2, flexShrink: 1, flexBasis: 'min(520px, 100%)' as never, gap: 18 }}>
           {p.body.map((t) => <P key={t}>{t}</P>)}
           <H style={{ marginTop: 14 }}>What I did</H>
-          <Points items={p.did} />
+          <Points color={p.color} items={p.did} />
         </View>
         <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 280, gap: 18, alignItems: 'flex-start' }}>
           <Fact name="My role" value={p.role} />
           <Fact name="Type" value={p.kind} />
           <Fact name="When" value={p.date} />
           <Fact name="Status" value={p.status} />
-          <Tags items={p.stack} />
+          <Seen><Tags items={p.stack} color={p.color} /></Seen>
           {p.link ? <Button label={p.link.label} url={p.link.url} /> : null}
         </View>
       </View>

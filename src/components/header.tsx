@@ -1,15 +1,16 @@
 import { Link, usePathname, type Href } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { data, paint, vars, type Color } from './motion';
 import { c, f } from './ui';
 import { site } from '@/data/site';
 
-const links: { label: string; href: Href }[] = [
-  { label: 'Projects', href: '/projects' },
-  { label: 'Experience', href: '/experience' },
-  { label: 'Skills', href: '/skills' },
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
+const links: { label: string; href: Href; color: Color }[] = [
+  { label: 'Projects', href: '/projects', color: 'coral' },
+  { label: 'Experience', href: '/experience', color: 'sun' },
+  { label: 'Skills', href: '/skills', color: 'sky' },
+  { label: 'About', href: '/about', color: 'violet' },
+  { label: 'Contact', href: '/contact', color: 'lime' },
 ];
 
 /** Shows the theme the button switches to: a sun in dark mode, a moon in light mode. */
@@ -43,7 +44,7 @@ export function Header() {
   const items = links.map((l) => {
     const on = path.startsWith(l.href as string);
     return (
-      <Link key={l.label} href={l.href} aria-current={on ? 'page' : undefined} style={[s.link, on && s.on]}>
+      <Link key={l.label} href={l.href} aria-current={on ? 'page' : undefined} {...data({ nav: on ? 'on' : 'off' })} style={[s.link, on && s.on, vars({ '--c': paint(l.color) })]}>
         {l.label}
       </Link>
     );
@@ -62,6 +63,7 @@ export function Header() {
           </Pressable>
         </View>
       </View>
+      <div id="progress" aria-hidden />
       {open ? <View id="nav-small" role="navigation" aria-label="Main" style={s.small}>{items}</View> : null}
     </View>
   );
@@ -71,9 +73,9 @@ const s = StyleSheet.create({
   row: { width: '100%', maxWidth: 1180, marginHorizontal: 'auto', paddingHorizontal: 20, minHeight: 68, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 16 },
   name: { fontFamily: f.display, fontSize: 20, color: c.text, textDecorationLine: 'none' },
   nav: { flexDirection: 'row', gap: 26, alignItems: 'center' },
-  small: { paddingHorizontal: 20, paddingBottom: 20, gap: 4 },
+  small: { paddingHorizontal: 20, paddingBottom: 20, gap: 4, alignItems: 'flex-start' },
   link: { fontFamily: f.strong, fontSize: 16, lineHeight: 40, color: c.muted, textDecorationLine: 'none' },
-  on: { color: c.text, textDecorationLine: 'underline', textDecorationColor: c.accent },
+  on: { color: c.text },
   btn: { minHeight: 42, paddingHorizontal: 13, justifyContent: 'center', borderRadius: 4, borderWidth: 1, borderColor: c.line },
   iconBtn: { width: 42, paddingHorizontal: 0, alignItems: 'center' },
   btnText: { fontFamily: f.strong, fontSize: 15, color: c.text },

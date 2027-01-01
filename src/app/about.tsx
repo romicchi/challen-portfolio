@@ -6,7 +6,7 @@ export const generateMetadata = () => ({ title: 'About | Challen Uykieng', descr
 export default function About() {
   return (
     <View>
-      <PageTitle title="About me" />
+      <PageTitle title="About me" color="violet" />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 64, rowGap: 40 }}>
         <View style={{ flexGrow: 2, flexShrink: 1, flexBasis: 'min(520px, 100%)' as never, gap: 18 }}>
           <P style={{ fontSize: 19, lineHeight: 30 }}>I’m Challen, a web developer in the Philippines. I like building things people actually use, whether that is a booking page for a cottage in Australia or a tool that saves someone from typing out a form.</P>
@@ -22,7 +22,7 @@ export default function About() {
           </View>
           <View style={{ gap: 12 }}>
             <H>Recognition</H>
-            <Points items={['DOST-SEI Scholar', 'Practicum Proficiency Award, Leyte Normal University', 'Third place, Research Pageant, Leyte Normal University', 'Certificate of Recognition, HMP Consulting Co.']} />
+            <Points color="violet" items={['DOST-SEI Scholar', 'Practicum Proficiency Award, Leyte Normal University', 'Third place, Research Pageant, Leyte Normal University', 'Certificate of Recognition, HMP Consulting Co.']} />
           </View>
         </View>
       </View>

@@ -1,5 +1,7 @@
 import { Link } from 'expo-router';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { lean, paint, ReportBars, Seen, Shards, Words } from '@/components/motion';
 import { Button, c, Cover, f, H, P, Tags, TextLink } from '@/components/ui';
 import { jobs, projects, site, skills } from '@/data/site';
 
@@ -10,18 +12,21 @@ export const generateMetadata = () => ({
 const px = (v: string) => v as unknown as number;
 
 export default function Home() {
+  const [turn, setTurn] = useState(0);
   return (
     <View style={{ gap: 20, paddingTop: 20 }}>
-      <View style={s.hero}>
+      <View style={s.hero} {...lean}>
         <View id="hero-top" style={{ flexDirection: 'row', justifyContent: 'space-between', backgroundColor: c.bone }}>
           <View id="hero-copy" style={s.copy}>
-            <H level={1} style={{ color: c.ink }}>I build websites, and I know the data behind them.</H>
+            <H level={1} style={{ color: c.ink }}><Words>I build websites, and I know the data behind them.</Words></H>
             <P style={{ color: '#3b3c46', fontSize: 18, lineHeight: 27, maxWidth: 520 }}>
               Web developer in the Philippines. I am currently freelancing, and I take on full stack, backend, and mobile projects that are remote, contract-based, project-based, or full-time.
             </P>
           </View>
-          <View id="portrait" style={[s.portrait, { mixBlendMode: 'multiply' }]}>
-            <Image source={{ uri: '/images/challen.jpg' }} accessibilityLabel="Challen Jerome Uykieng" resizeMode="cover" style={{ width: '100%', height: '100%' }} />
+          <View id="portrait" style={s.portrait}>
+            <Shards turn={turn} />
+            <img id="portrait-img" src="/images/challen-cutout.webp" alt="Challen Jerome Uykieng" width={760} height={1065} style={{ position: 'absolute', left: 50, top: 48, width: 390, height: 'auto' }} />
+            <button id="shuffle" type="button" aria-label="Rearrange the shapes behind the portrait" onClick={() => setTurn(turn + 1)} />
           </View>
         </View>
         <View id="hero-foot" style={[s.foot, { clipPath: 'polygon(0 54px, 79% 0, 100% 24px, 100% 100%, 0 100%)' } as object]}>
@@ -36,13 +41,31 @@ export default function Home() {
         <View style={s.head}><H>Projects</H><TextLink href="/projects">See all {projects.length} projects</TextLink></View>
         <View style={s.grid}>
           {projects.slice(0, 3).map((p) => (
-            <View key={p.slug} style={s.card}>
+            <Seen key={p.slug} style={s.card}>
               <Link href={`/projects/${p.slug}`} aria-label={p.title} style={{ display: 'flex' as const, flexDirection: 'column' }}><View style={{ width: '100%' }}><Cover project={p} /></View></Link>
               <Link href={`/projects/${p.slug}`} style={s.title}>{p.title}</Link>
               <P style={{ fontSize: 16, lineHeight: 24 }}>{p.summary}</P>
-            </View>
+            </Seen>
           ))}
         </View>
+      </View>
+
+      <View style={[s.panel, { backgroundColor: paint('lime'), paddingVertical: 40 }]}>
+        <ReportBars>
+          {(minutes, again) => (
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', columnGap: 40, rowGap: 20 }}>
+              <View aria-hidden style={{ flexDirection: 'row', alignItems: 'baseline', gap: 12, minWidth: 260 }}>
+                <Text style={s.minutes}>{minutes}</Text>
+                <Text style={[s.title, { color: c.ink, fontSize: 28, lineHeight: 34 }]}>minutes</Text>
+              </View>
+              <View style={{ flexShrink: 1, flexGrow: 1, flexBasis: 320, maxWidth: 520, gap: 8 }}>
+                <H style={{ color: c.ink }}>One report took 30 minutes. Now it takes 2.</H>
+                <P style={{ color: c.ink }}>I cut a recurring client report at my IT helpdesk job by mastering its Excel workflow.</P>
+              </View>
+              <button id="again" type="button" onClick={again}>Run it again</button>
+            </View>
+          )}
+        </ReportBars>
       </View>
 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 20 }}>
@@ -56,10 +79,10 @@ export default function Home() {
             </View>
           ))}
         </View>
-        <View style={[s.panel, { flexGrow: 2, flexBasis: 'min(320px, 100%)' as never, flexShrink: 1, minWidth: 0 }]}>
-          <View style={s.head}><H>About</H><TextLink href="/about">More about me</TextLink></View>
-          <P>I studied Information Technology at Leyte Normal University as a DOST-SEI Scholar, and led my thesis team.</P>
-          <P>I now freelance as a developer alongside my job in data reporting and IT support.</P>
+        <View style={[s.panel, { backgroundColor: paint('violet'), flexGrow: 2, flexBasis: 'min(320px, 100%)' as never, flexShrink: 1, minWidth: 0 }]}>
+          <View style={s.head}><H style={{ color: c.ink }}>About</H><TextLink href="/about" color={c.ink}>More about me</TextLink></View>
+          <P style={{ color: c.ink }}>I studied Information Technology at Leyte Normal University as a DOST-SEI Scholar, and led my thesis team.</P>
+          <P style={{ color: c.ink }}>I now freelance as a developer alongside my job in data reporting and IT support.</P>
         </View>
       </View>
 
@@ -67,10 +90,10 @@ export default function Home() {
         <View style={s.head}><H>Skills</H><TextLink href="/skills">See all skills</TextLink></View>
         <View style={s.grid}>
           {skills.map((k) => (
-            <View key={k.name} style={{ flexGrow: 1, flexBasis: 230, gap: 12 }}>
+            <Seen key={k.name} style={{ flexGrow: 1, flexBasis: 230, gap: 12 }}>
               <H level={3}>{k.name}</H>
-              <Tags items={k.items.slice(0, 5)} />
-            </View>
+              <Tags items={k.items.slice(0, 5)} color={k.color} />
+            </Seen>
           ))}
         </View>
       </View>
@@ -80,11 +103,12 @@ export default function Home() {
 const s = StyleSheet.create({
   hero: { backgroundColor: c.bone, borderRadius: 6, overflow: 'hidden' },
   copy: { flex: 1, paddingTop: 56, paddingLeft: 48, paddingBottom: 24, gap: 18, minWidth: 0 },
-  portrait: { width: 330, aspectRatio: 0.74, marginRight: 72, marginTop: 20 },
+  portrait: { width: 490, height: 490 },
   foot: { marginTop: -56, backgroundColor: c.mask, paddingHorizontal: 48, paddingTop: 82, paddingBottom: 30, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 20 },
   panel: { backgroundColor: c.panel, borderRadius: 6, padding: px('clamp(20px, 3vw, 32px)'), gap: 22 },
   head: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: 10 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 26 },
   card: { flexGrow: 1, flexBasis: 270, minWidth: 0, gap: 8 },
+  minutes: { fontFamily: f.display, fontSize: px('clamp(96px, 13vw, 150px)'), lineHeight: px('0.8'), letterSpacing: px('-0.04em'), color: c.ink, fontVariant: ['tabular-nums'] },
   title: { fontFamily: f.display, fontSize: 20, lineHeight: 26, color: c.text, marginTop: 6, textDecorationLine: 'none' },
 });

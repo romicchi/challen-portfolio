@@ -7,7 +7,7 @@ export const generateMetadata = () => ({ title: 'Experience | Challen Uykieng', 
 export default function Experience() {
   return (
     <View>
-      <PageTitle title="Experience">Two and a half years of data reporting and IT support, after an internship in web development.</PageTitle>
+      <PageTitle title="Experience" color="sun">Two and a half years of data reporting and IT support, after an internship in web development.</PageTitle>
       {jobs.map((j) => (
         <View key={j.title} style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 48, rowGap: 18, borderTopWidth: 1, borderColor: c.line, paddingVertical: 32 }}>
           <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 300, gap: 6 }}>
@@ -15,7 +15,7 @@ export default function Experience() {
             <P>{j.place}</P>
             <P style={{ color: c.text }}>{j.date}</P>
           </View>
-          <View style={{ flexGrow: 2, flexShrink: 1, flexBasis: 'min(460px, 100%)' as never }}><Points items={j.points} /></View>
+          <View style={{ flexGrow: 2, flexShrink: 1, flexBasis: 'min(460px, 100%)' as never }}><Points color="sun" items={j.points} /></View>
         </View>
       ))}
       <View style={{ maxWidth: 640, gap: 10 }}>
