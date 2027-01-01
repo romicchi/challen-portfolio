@@ -1,0 +1,8 @@
+node_modules/
+.expo/
+dist/
+.env*
+.firebase/
+*.log
+.DS_Store
+expo-env.d.ts
